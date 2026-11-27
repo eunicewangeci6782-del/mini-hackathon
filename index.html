@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TalentBridge</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#faf7f2;--card:#fff;--ink:#1d2b2a;--mute:#5d6b69;--line:#e4ddd0;--pri:#0f766e;--pri2:#d97706;--ok:#15803d;--bad:#b45309;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101716;--card:#182322;--ink:#eaf1ef;--mute:#9bb0ac;--line:#2a3a38;--pri:#2dd4bf;--pri2:#fbbf24;--ok:#4ade80;--bad:#fbbf24;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#101716;--card:#182322;--ink:#eaf1ef;--mute:#9bb0ac;--line:#2a3a38;--pri:#2dd4bf;--pri2:#fbbf24;--ok:#4ade80;--bad:#fbbf24;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1rem;padding:.8rem 1.2rem;border-bottom:1px solid var(--line);background:var(--card);position:sticky;top:env(safe-area-inset-top,0px);z-index:5}
+.logo{font-weight:800;font-size:1.25rem;color:var(--pri)}
+nav{display:flex;gap:.25rem;flex-wrap:wrap;margin-left:auto}
+nav button{background:none;border:0;color:var(--mute);padding:.45rem .8rem;border-radius:8px;font:inherit;cursor:pointer}
+nav button.on,nav button:hover{background:var(--pri);color:#fff}
+main{max-width:960px;margin:0 auto;padding:1.2rem}
+h1{font-size:1.7rem;margin:.2rem 0 .4rem}h2{font-size:1.25rem;margin:1.4rem 0 .6rem}h3{margin:.2rem 0}
+.sub,.muted{color:var(--mute)}
+.grid{display:grid;gap:1rem;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1rem 1.1rem}
+.btn{background:var(--pri);color:#fff;border:0;border-radius:10px;padding:.6rem 1.1rem;font:inherit;font-weight:600;cursor:pointer}
+.btn.alt{background:none;color:var(--pri);border:1.5px solid var(--pri)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+input,textarea,select{width:100%;padding:.6rem .7rem;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink);font:inherit}
+textarea{min-height:200px;resize:vertical}
+label{display:block;font-weight:600;margin:.8rem 0 .25rem}
+.chips{display:flex;flex-wrap:wrap;gap:.4rem}
+.chip{border:1.5px solid var(--line);border-radius:99px;padding:.3rem .8rem;cursor:pointer;background:none;color:var(--ink);font:inherit}
+.chip.on{background:var(--pri);color:#fff;border-color:var(--pri)}
+.tag{display:inline-block;font-size:.75rem;padding:.1rem .6rem;border-radius:99px;background:var(--line);color:var(--ink)}
+.bar{height:9px;background:var(--line);border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:var(--pri)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:.8rem}
+.stat b{display:block;font-size:1.7rem;color:var(--pri)}
+.crit{display:flex;gap:.5rem;padding:.35rem 0;border-bottom:1px dashed var(--line)}
+.ok{color:var(--ok)}.no{color:var(--bad)}
+.score{font-size:2.4rem;font-weight:800;color:var(--pri)}
+.passport{border:2px solid var(--pri);border-radius:16px;padding:1.4rem;background:var(--card)}
+.row{display:flex;gap:.8rem;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.wrap{overflow-x:auto}
+.toast{position:fixed;left:50%;bottom:calc(1.2rem + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:.6rem 1rem;border-radius:10px;z-index:9}
+@media print{header,.noprint,.toast{display:none!important}body{background:#fff;color:#000}.passport{border-color:#000}}
+</style>
+</head>
+<body>
+<header><span class="logo">🌉 TalentBridge</span><nav id="nav"></nav></header>
+<main id="app"></main>
+<script>
+const TRACKS={teach:"Teaching",design:"Design",dev:"Development",craft:"Crafts & Artisan",biz:"Entrepreneurship"};
+const M=[
+{id:"t1",tr:"teach",t:"Plan a 20-minute lesson",min:80,p:"Write a short lesson plan teaching one concept (for example fractions, a verb tense or the water cycle) to learners of mixed ability. Include your goal, the activities, and how you will check understanding.",c:[["Clear learning goal","objective|goal|aim|outcome|by the end","State what learners will be able to do by the end."],["Practical activities","activit|exercise|group|demonstrat|practi[cs]e|game","Describe what learners actually do, step by step."],["Checks understanding","assess|check|quiz|question|feedback|observe","Add a way to see if learners understood (questions, quick quiz)."],["Supports mixed ability","mixed|differenti|support|extend|struggl|advanced|adapt|pair","Explain how you help slower and faster learners."]]},
+{id:"t2",tr:"teach",t:"Handle a disruptive classroom",min:70,p:"A student keeps interrupting and others have stopped listening. Describe exactly what you would do during the class and afterwards.",c:[["Stays calm and acts immediately","calm|quiet|pause|eye contact|redirect|immediate","Say how you respond in the moment without escalating."],["Speaks privately with the student","private|one.on.one|after class|talk to (the|him|her)|listen","Describe a private conversation to learn the cause."],["Sets clear expectations","rule|expect|agree|boundar|routine|consequence","Mention clear, shared class rules."],["Follows up","follow|parent|guardian|counsel|monitor|check in|review","Explain how you follow up with the student or family."]]},
+{id:"d1",tr:"design",t:"Brief a logo for a small business",min:80,p:"A family bakery wants a logo. Write your design brief: who it is for, your concept, colours and fonts, and what files you will deliver.",c:[["Understands the audience","customer|audience|family|neighbo|local|brand|personality","Say who will see the logo and what feeling it should give."],["Strong concept","concept|idea|symbol|icon|wheat|bread|shape|metaphor","Describe the main visual idea."],["Colour and type choices","colou?r|palette|font|typeface|serif|warm|contrast","Name specific colours and fonts and why."],["Deliverables","svg|png|vector|file|variation|mockup|guideline|format|deliver","List the files and versions you will provide."]]},
+{id:"d2",tr:"design",t:"Critique a poster",min:70,p:"Imagine a community health poster with tiny text, five colours, and the key date hidden at the bottom. Critique it and explain how you would improve it.",c:[["Visual hierarchy","hierarch|headline|focal|size|prominent|emphasi","Explain what should be seen first, second, third."],["Colour and contrast","contrast|colou?r|readab|legib|palette|accessib","Comment on colour use and readability."],["Layout and alignment","align|spacing|white space|grid|margin|layout|balance","Mention spacing, alignment or layout."],["Concrete improvements","simplif|reduce|larger|move|replace|instead|increase|redesign","Offer specific changes, not just problems."]]},
+{id:"v1",tr:"dev",t:"Plan a clinic queue app",min:90,p:"A small clinic wants to replace paper queue tickets. Describe the users, main features, data you would store, the technology you would pick, and how you would test it.",c:[["Identifies users","patient|nurse|receptionist|doctor|admin|user|staff","Name who uses the system and what each needs."],["Core features","queue|ticket|notif|sms|register|status|appointment|display","List the key features."],["Data and tech","database|table|sql|api|backend|frontend|html|javascript|python|storage|json","Say what data you store and which tools you would use."],["Testing and privacy","test|bug|privacy|secur|password|encrypt|consent|backup","Explain testing and protecting patient information."]]},
+{id:"v2",tr:"dev",t:"Debug: login always fails",min:70,p:"Users say the login page always says ‘wrong password’, even with the correct password. Explain step by step how you would find and fix the problem.",c:[["Reproduces the issue","reproduc|try|steps|test account|replicate|confirm","Start by reproducing the problem reliably."],["Checks logs and code","log|console|network|debug|breakpoint|request|response|error","Say where you look for evidence."],["Finds likely causes","hash|compare|trim|case|encoding|salt|token|database|space","Suggest specific likely causes."],["Fixes and verifies","fix|patch|regression|unit test|verify|deploy|retest","Describe the fix and how you confirm it works."]]},
+{id:"c1",tr:"craft",t:"Quote a handmade order",min:70,p:"A customer wants 20 handmade items (bags, baskets, jewellery or similar) for a wedding in 3 weeks. Write your plan, including materials, time and price.",c:[["Materials listed","material|fabric|leather|bead|wood|thread|clay|wool|supply","List the materials you will use."],["Time plan","week|day|hour|schedule|deadline|timeline|batch","Break the 3 weeks into a realistic schedule."],["Pricing logic","price|cost|labou?r|profit|per item|deposit|total|\\$|usd|kes","Show how you reach your price."],["Quality and communication","sample|quality|approve|custom|confirm|photo|agree|inspect","Explain how you agree details and quality with the customer."]]},
+{id:"c2",tr:"craft",t:"Explain your craft to a buyer",min:60,p:"Describe to an overseas buyer how one of your products is made, what makes it special, and how to care for it.",c:[["Process steps","first|then|next|finally|step|cut|weave|sew|carve|shape|dye|fire","Walk through the process in order."],["Materials and origin","material|local|natural|traditional|sourced|handmade|origin|heritage","Say where materials and skills come from."],["What makes it special","unique|special|pattern|story|culture|signature|durable","Tell the buyer what makes it valuable."],["Care instructions","care|clean|wash|store|avoid|dry|polish|last","Give practical care advice."]]},
+{id:"b1",tr:"biz",t:"One-page business idea",min:80,p:"Describe a small business you could start with little money. Cover your customers, the problem you solve, price, and main costs.",c:[["Target customers","customer|client|market|neighbo|student|family|buyer|who","Be specific about who will pay."],["Problem and solution","problem|need|solve|solution|gap|pain|demand","Explain the problem you solve."],["Pricing","price|charge|fee|per|subscription|margin|revenue","State what you would charge."],["Costs and first steps","cost|expens|rent|stock|equipment|budget|start|launch|test|first","List main costs and your first steps."]]},
+{id:"b2",tr:"biz",t:"Handle an unhappy customer",min:60,p:"A customer says the product arrived late and damaged and demands a refund. Write how you would respond.",c:[["Listens and apologises","sorry|apolog|understand|listen|thank|regret","Open by acknowledging their experience."],["Gathers facts","photo|order|detail|ask|confirm|verify|evidence","Ask for the details you need."],["Offers a solution","refund|replace|discount|repair|resend|credit|option","Offer a clear remedy."],["Prevents it happening again","follow|prevent|packag|improve|lesson|courier|process|check","Explain how you will prevent a repeat."]]}];
+const PATH={teach:{t:"Community Educator → Certified Teacher",d:"Start with tutoring and language classes, then validate your experience with a bridging programme.",s:["Tutor or run a community class","Ask a school or NGO for a reference","Apply to a teacher-recognition or bridging programme"]},design:{t:"Freelance Designer → Studio Designer",d:"Build a portfolio with small paid jobs, then join a studio or agency.",s:["Publish 3 portfolio pieces","Offer logo/poster work to local shops","Apply to remote design studios"]},dev:{t:"Junior Developer → Software Engineer",d:"Ship small tools for real users and prepare for remote junior roles.",s:["Put code on a public repository","Build one tool for a local organisation","Apply for remote junior roles or bootcamps"]},craft:{t:"Artisan Seller → Fair-Trade Supplier",d:"Move from local orders to markets and ethical online retailers.",s:["Photograph your products professionally","Open an online shop","Apply to fair-trade marketplaces"]},biz:{t:"Micro-Entrepreneur → Small Business Owner",d:"Test your idea with a few customers, then formalise and seek microfinance.",s:["Make your first 5 sales","Track income and costs weekly","Apply for microfinance or incubator support"]}};
+const JOBS=[["BrightPath Learning","Teaching assistant","Part-time",["teach"],40],["Horizon Schools Network","Language tutor","Contract",["teach"],55],["Inkwell Studio","Junior graphic designer","Remote",["design"],45],["GreenLeaf Foods","Brand & packaging freelancer","Freelance",["design","biz"],50],["OpenRoad Tech","Junior web developer","Remote",["dev"],50],["Clinic Connect NGO","Volunteer app builder","Volunteer",["dev"],40],["Fair Hands Market","Artisan supplier","Partner",["craft"],45],["Nuru Weddings","Handmade gifts maker","Contract",["craft","biz"],40],["Startup Seed Hub","Micro-business incubator","Programme",["biz"],40],["Community Kitchen Co-op","Market stall manager","Part-time",["biz"],45]];
+const K="talentbridge_v1";
+let S={p:null,r:{},sv:[]};try{S=Object.assign(S,JSON.parse(localStorage.getItem(K)||"{}"))}catch(e){}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+const $=s=>document.querySelector(s),esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const lvl=n=>n>=75?"Proficient":n>=50?"Developing":"Emerging";
+const trAvg=t=>{const a=M.filter(m=>m.tr===t&&S.r[m.id]).map(m=>S.r[m.id].score);return a.length?Math.round(a.reduce((x,y)=>x+y,0)/a.length):null};
+const done=()=>Object.keys(S.r).length;
+const code=()=>{let h=0,s=(S.p?.name||"")+JSON.stringify(Object.entries(S.r).map(([k,v])=>[k,v.score]));for(const c of s)h=(h*31+c.charCodeAt(0))>>>0;return"TB-"+h.toString(36).toUpperCase().padStart(7,"0")};
+function toast(m){const t=document.createElement("div");t.className="toast";t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),2200)}
+let view="home",cur=null,result=null;
+function go(v){view=v;cur=null;result=null;try{location.hash=v}catch(e){}render();scrollTo(0,0)}
+function render(){
+ const nav=$("#nav");
+ if(!S.p){nav.innerHTML="";return $("#app").innerHTML=welcome()}
+ nav.innerHTML=[["home","Dashboard"],["missions","Missions"],["passport","Evidence Passport"],["paths","Pathways"]].map(([k,l])=>`<button class="${view===k?"on":""}" onclick="go('${k}')">${l}</button>`).join("");
+ $("#app").innerHTML=({home,missions,passport,paths}[view]||home)();
+ if(view==="onboard"){}
+}
+let pick=new Set();
+function welcome(){return`<h1>Your skills are real. Let’s make them visible.</h1><p class="sub">TalentBridge helps you prove what you can do through practical missions, instead of lost certificates. Complete tasks, get instant feedback, and build an Evidence Passport you can share with employers.</p>
+<div class="card"><h2 style="margin-top:0">Create your profile</h2>
+<label>Your name</label><input id="n" placeholder="e.g. Amina Yusuf">
+<label>Country of origin</label><input id="o" placeholder="e.g. Somalia">
+<label>Languages you speak</label><input id="l" placeholder="e.g. Somali, Arabic, English">
+<label>Where are you skilled? (choose one or more)</label><div class="chips">${Object.entries(TRACKS).map(([k,v])=>`<button class="chip ${pick.has(k)?"on":""}" onclick="tp('${k}')">${v}</button>`).join("")}</div>
+<label>Your story in a few words (optional)</label><textarea id="s" style="min-height:80px" placeholder="What did you do before? What would you like to do next?"></textarea>
+<p><button class="btn" onclick="start()">Start my journey</button></p></div>`}
+function tp(k){pick.has(k)?pick.delete(k):pick.add(k);const v=["n","o","l","s"].map(i=>$("#"+i).value);render();["n","o","l","s"].forEach((i,j)=>$("#"+i).value=v[j])}
+function start(){const n=$("#n").value.trim();if(!n||!pick.size)return toast("Please add your name and choose at least one skill area");S.p={name:n,origin:$("#o").value.trim(),langs:$("#l").value.trim(),story:$("#s").value.trim(),tracks:[...pick],date:new Date().toISOString()};save();go("home")}
+function home(){const p=S.p,total=M.length,d=done(),all=Object.values(S.r).map(x=>x.score),avg=all.length?Math.round(all.reduce((a,b)=>a+b,0)/all.length):0;
+ const next=M.filter(m=>p.tracks.includes(m.tr)&&!S.r[m.id]).slice(0,3);
+ return`<h1>Welcome, ${esc(p.name.split(" ")[0])} 👋</h1><p class="sub">Every mission you complete adds proof of your ability to your passport.</p>
+<div class="stats"><div class="card stat"><b>${d}/${total}</b>missions done</div><div class="card stat"><b>${avg}%</b>average score</div><div class="card stat"><b>${Object.keys(TRACKS).filter(t=>trAvg(t)!==null).length}</b>skills evidenced</div><div class="card stat"><b>${S.sv.length}</b>opportunities saved</div></div>
+<h2>Recommended next missions</h2>${next.length?`<div class="grid">${next.map(card).join("")}</div>`:`<div class="card">You have completed every mission in your areas. Explore other skills in <a href="#" onclick="go('missions');return false">Missions</a> or view your <a href="#" onclick="go('paths');return false">Pathways</a>.</div>`}
+<h2>Your skill levels</h2><div class="card">${Object.entries(TRACKS).map(([k,v])=>{const a=trAvg(k);return`<div style="margin:.5rem 0"><div class="row"><span>${v}</span><span class="muted">${a===null?"Not started":a+"% · "+lvl(a)}</span></div><div class="bar"><i style="width:${a||0}%"></i></div></div>`}).join("")}</div>
+<p class="muted"><button class="btn alt" onclick="reset()">Reset all data</button></p>`}
+function card(m){const r=S.r[m.id];return`<div class="card"><span class="tag">${TRACKS[m.tr]}</span><h3>${m.t}</h3><p class="muted">${esc(m.p.slice(0,95))}…</p><div class="row"><span>${r?`Best: <b>${r.score}%</b>`:"Not attempted"}</span><button class="btn" onclick="open_('${m.id}')">${r?"Improve":"Start"}</button></div></div>`}
+let filt="mine";
+function missions(){if(cur)return mission();
+ const list=M.filter(m=>filt==="all"||S.p.tracks.includes(m.tr));
+ return`<h1>Skill missions</h1><p class="sub">Real-world tasks. Answer in your own words; you’ll get feedback straight away and can retry to improve.</p>
+<div class="chips" style="margin:.6rem 0"><button class="chip ${filt==="mine"?"on":""}" onclick="filt='mine';render()">My skills</button><button class="chip ${filt==="all"?"on":""}" onclick="filt='all';render()">All missions</button></div><div class="grid">${list.map(card).join("")}</div>`}
+function open_(id){cur=M.find(m=>m.id===id);result=null;view="missions";render();scrollTo(0,0)}
+function mission(){const m=cur,old=S.r[m.id];
+ return`<p><a href="#" onclick="cur=null;render();return false">← All missions</a></p><span class="tag">${TRACKS[m.tr]}</span><h1>${m.t}</h1>
+<div class="card"><b>Your task</b><p>${esc(m.p)}</p><p class="muted">Aim for at least ${m.min} words. Be specific and practical.</p></div>
+<label>Your response</label><textarea id="ans" oninput="wc()">${esc(result?.text||old?.text||"")}</textarea>
+<div class="row" style="margin-top:.6rem"><span class="muted" id="wc"></span><button class="btn" onclick="submit()">Submit for feedback</button></div>
+<div id="fb">${result?fb(result):""}</div>`}
+function wc(){const n=($("#ans").value.trim().match(/\S+/g)||[]).length;$("#wc").textContent=n+" words (target "+cur.min+"+)"}
+function evalM(m,text){const w=(text.match(/\S+/g)||[]).length,sent=(text.match(/[.!?\n]+/g)||[]).length;
+ const c=m.c.map(([l,re,tip])=>({l,tip,ok:new RegExp(re,"i").test(text)})),met=c.filter(x=>x.ok).length;
+ const len=Math.min(w/m.min,1),str=Math.min(sent/4,1);
+ return{score:Math.round(60*met/c.length+25*len+15*str),c,w,len,str,text}}
+function submit(){const t=$("#ans").value.trim();if(t.split(/\s+/).length<15)return toast("Please write a little more before submitting");
+ result=evalM(cur,t);const o=S.r[cur.id];if(!o||result.score>=o.score)S.r[cur.id]={score:result.score,text:t,date:new Date().toISOString(),crit:result.c.filter(x=>x.ok).map(x=>x.l)};save();
+ $("#fb").innerHTML=fb(result);$("#fb").scrollIntoView({behavior:"smooth"})}
+function fb(r){const s=r.score,msg=s>=75?"Excellent — this is strong evidence of your skill.":s>=50?"Good work. A few improvements will make this stronger.":"A promising start. Use the tips below and try again.";
+ return`<h2>Your feedback</h2><div class="card"><div class="row"><div><div class="score">${s}%</div><b>${lvl(s)}</b></div><p style="max-width:460px">${msg}</p></div>
+${r.c.map(x=>`<div class="crit"><span class="${x.ok?"ok":"no"}">${x.ok?"✔":"○"}</span><div><b>${x.l}</b>${x.ok?"":`<div class="muted">Tip: ${x.tip}</div>`}</div></div>`).join("")}
+${r.len<1?`<div class="crit"><span class="no">○</span><div><b>Detail</b><div class="muted">Add more detail. You wrote ${r.w} words; aim for ${cur.min}+.</div></div></div>`:""}
+<p class="muted">Your best score is saved to your Evidence Passport.</p><div class="row"><button class="btn alt" onclick="open_('${cur.id}')">Try again</button><button class="btn" onclick="go('passport')">View my passport</button></div></div>`}
+function passport(){const p=S.p,ts=Object.keys(TRACKS).filter(t=>trAvg(t)!==null),ev=M.filter(m=>S.r[m.id]);
+ return`<div class="row noprint"><h1>Evidence Passport</h1><div><button class="btn alt" onclick="copyP()">Copy summary</button> <button class="btn" onclick="print()">Print / save PDF</button></div></div>
+<div class="passport"><div class="row"><div><h2 style="margin:0">${esc(p.name)}</h2><div class="muted">${[p.origin,p.langs].filter(Boolean).map(esc).join(" · ")}</div></div><div style="text-align:right"><b>${code()}</b><div class="muted">Passport ID</div></div></div>
+${p.story?`<p>${esc(p.story)}</p>`:""}
+<h3 style="margin-top:1rem">Demonstrated skills</h3>${ts.length?ts.map(t=>{const a=trAvg(t);return`<div style="margin:.5rem 0"><div class="row"><b>${TRACKS[t]}</b><span>${a}% · ${lvl(a)}</span></div><div class="bar"><i style="width:${a}%"></i></div></div>`}).join(""):`<p class="muted">No skills evidenced yet. <a href="#" onclick="go('missions');return false" class="noprint">Complete a mission</a> to start.</p>`}
+<h3 style="margin-top:1rem">Evidence of work (${ev.length})</h3>${ev.map(m=>{const r=S.r[m.id];return`<details class="crit" style="display:block"><summary><b>${m.t}</b> · ${r.score}% · ${new Date(r.date).toLocaleDateString()}</summary><p class="muted">Strengths shown: ${r.crit.length?r.crit.map(esc).join(", "):"Developing"}</p><p style="white-space:pre-wrap">${esc(r.text)}</p></details>`}).join("")||`<p class="muted">Your completed missions will appear here.</p>`}
+<p class="muted" style="margin-top:1rem">Skills are assessed through practical tasks on TalentBridge, not by certificates. Generated ${new Date().toLocaleDateString()}.</p></div>`}
+function copyP(){const ts=Object.keys(TRACKS).filter(t=>trAvg(t)!==null).map(t=>`${TRACKS[t]}: ${trAvg(t)}% (${lvl(trAvg(t))})`).join("; ");
+ const t=`TalentBridge Evidence Passport ${code()}\n${S.p.name}${S.p.origin?" ("+S.p.origin+")":""}\nSkills: ${ts||"none yet"}\nMissions completed: ${done()}`;
+ navigator.clipboard?.writeText(t).then(()=>toast("Summary copied"),()=>toast("Copy not available"))||toast("Copy not available")}
+function paths(){return`<h1>Career pathways</h1><p class="sub">Based on your evidenced skills. Opportunities below are sample listings to show how employers would see your passport.</p>
+${S.p.tracks.concat(Object.keys(TRACKS).filter(t=>!S.p.tracks.includes(t)&&trAvg(t)!==null)).map(t=>{const a=trAvg(t),P=PATH[t],jobs=JOBS.filter(j=>j[3].includes(t));
+ return`<div class="card" style="margin-bottom:1rem"><span class="tag">${TRACKS[t]} · ${a===null?"Not yet evidenced":lvl(a)}</span><h3>${P.t}</h3><p>${P.d}</p><ol>${P.s.map(x=>`<li>${x}</li>`).join("")}</ol>
+ <b>Opportunities</b>${jobs.map(j=>{const i=JOBS.indexOf(j),m=a===null?null:Math.min(98,Math.round(a*.6+40)),ok=a!==null&&a>=j[4],sv=S.sv.includes(i);
+ return`<div class="crit" style="align-items:center;justify-content:space-between;flex-wrap:wrap"><div><b>${j[1]}</b> · ${j[0]}<div class="muted">${j[2]} · ${m===null?"Complete a mission to see your match":(ok?"Match "+m+"%":"Needs ${j[4]}% in this skill").replace("${j[4]}",j[4])}</div></div><button class="btn ${sv?"alt":""}" ${ok||sv?"":"disabled"} onclick="sv(${i})">${sv?"Interest sent ✓":"Express interest"}</button></div>`}).join("")}</div>`}).join("")}`}
+function sv(i){const k=S.sv.indexOf(i);k<0?S.sv.push(i):S.sv.splice(k,1);save();toast(k<0?"Interest saved with your passport "+code():"Removed");render()}
+function reset(){if(confirm("Delete your profile and all missions from this device?")){S={p:null,r:{},sv:[]};pick=new Set();save();go("home")}}
+addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(["home","missions","passport","paths"].includes(h)&&h!==view){view=h;cur=null;render()}});
+render();
+</script>
+</body>
+</html>
